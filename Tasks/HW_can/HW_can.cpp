@@ -25,6 +25,8 @@ static CAN_RxHeaderTypeDef rx_header;
 static uint8_t can_rx_data[8];
 uint32_t pTxMailbox;
 
+extern GM6020 motors[7];  //引入全局变量motors，方便接收函数更新
+
 
 /* External variables --------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/

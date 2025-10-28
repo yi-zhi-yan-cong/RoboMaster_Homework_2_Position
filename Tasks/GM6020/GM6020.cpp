@@ -1,6 +1,12 @@
 #include "main.h"
 #include "GM6020.hpp"
 
+float normalize(float angel_error);
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846 //不知道为什么识别不了M_PI……我自己定义一个吧
+#endif
+
 GM6020 motors[7] = {1, 2, 3, 4, 5, 6, 7};   /*定义全局变量motors，用来存放各个电机的状态*/
 
 
@@ -56,10 +62,14 @@ bool GM6020::decode(uint8_t *data)
     
   /*解码电流*/ 
   int16_t raw_current = (data[4] << 8) | data[5];
-  current_ = raw_current * (3.0f / 16384.0f);
+  current_ = raw_current;// * (3.0f / 16384.0f);
     
   /*解析温度*/
   temp_ = static_cast<float>(data[6]);
     
   return true;
 }
+
+
+
+

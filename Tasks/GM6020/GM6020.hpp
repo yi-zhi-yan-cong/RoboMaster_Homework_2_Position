@@ -2,8 +2,11 @@
 #define _GM6020_H_
 
 #include "main.h"
+#include "PID.hpp"
+#include "math.h"
+#include "HW_can.hpp"
 
-
+extern uint32_t tick;
 
 
 class GM6020 {
@@ -19,6 +22,8 @@ class GM6020 {
     void setInput(float current);
     bool encode(uint8_t *data);
     bool decode(uint8_t *data);
+    void move_position(Pid PID_current, Pid PID_angle,
+                       float expect_angle, float expect_error);
   private:
     uint32_t id_;
     float input_;

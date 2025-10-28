@@ -22,7 +22,7 @@
 #include "can.h"
 /* Exported macro ------------------------------------------------------------*/
 /* Exported types ------------------------------------------------------------*/
-extern GM6020 motors[7];  //引入全局变量motors，方便接收函数更新
+
 
 void CanFilter_Init(CAN_HandleTypeDef *hcan);
 
