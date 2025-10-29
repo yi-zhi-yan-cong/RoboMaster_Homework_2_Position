@@ -14,6 +14,7 @@ struct PidParams{
 struct PidData{
   float integral;
   float last_error;
+  float last_fdb;
 };
 
 class Pid {
@@ -24,6 +25,7 @@ class Pid {
     void setParams(PidParams &params);
     PidParams getParams(void);
     float pidCalc(const float ref, const float fdb, const float T);
+    void reset(void);
   private:
     PidParams params_;
     PidData datas_;

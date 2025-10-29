@@ -1,4 +1,5 @@
 #include "PID.hpp"
+#include "math.h"
 
 void Pid::setParams(PidParams &params)
 {
@@ -11,30 +12,40 @@ PidParams Pid::getParams(void)
 }
 
 
+void Pid::reset(void)
+{
+    datas_.integral = datas_.last_error = 0;
+}
+
 float Pid::pidCalc(const float ref, const float fdb, const float T)
 {
-  float error = ref - fdb;
-  
-  float integral = datas_.integral + (error + datas_.last_error) / 2 * T;     
-  float derivative = (error - datas_.last_error) / T;
+    float error = ref - fdb;
+    
 
-  datas_.integral = integral;
-  if (datas_.integral > params_.integral_limit) 
-    datas_.integral = params_.integral_limit;
-  else if (datas_.integral < -params_.integral_limit) 
-    datas_.integral = -params_.integral_limit;
-  
+    float integral = datas_.integral;
+    integral += (error + datas_.last_error) / 2 * T;
 
-  float output = params_.kp * error 
-                 + params_.ki * integral 
-                 + params_.kd * derivative;
-  datas_.last_error = error;
+    
+    // 微分先行
+    float derivative = (datas_.last_fdb - fdb) / T; // 对测量值微分
+    
+    datas_.integral = integral;
+    if (datas_.integral > params_.integral_limit) 
+        datas_.integral = params_.integral_limit;
+    else if (datas_.integral < -params_.integral_limit) 
+        datas_.integral = -params_.integral_limit;
+    
+    float output = params_.kp * error 
+                   + params_.ki * integral 
+                   + params_.kd * derivative;
+    
+    datas_.last_error = error;
+    datas_.last_fdb = fdb; // 保存当前测量值
 
+    if (output > params_.output_limit) 
+        output = params_.output_limit;
+    else if (output < -params_.output_limit) 
+        output = -params_.output_limit;
 
-  if (output > params_.output_limit) 
-    output = params_.output_limit;
-  else if (output < -params_.output_limit) 
-    output = -params_.output_limit;
-
-  return output;
+    return output;
 }
